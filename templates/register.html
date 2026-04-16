@@ -9,6 +9,13 @@
     <div class="container">
         <div class="signup-form">
             <h1 id="signup-msg">Sign Up into your account</h1>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
             <form action="{{ url_for('register') }}" method="POST" class="inputs">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="text" name="username" placeholder="Enter your username" required>
