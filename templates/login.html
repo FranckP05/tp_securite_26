@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="signup-form">
+            <h1 id="login-msg">Log into your account</h1>
+            <form action="{{ url_for('login') }}" method="POST" class="inputs">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                	{% if messages %}
+                	    {% for category, message in messages %}
+                	        <div class="alert alert-{{ category }}">{{ message }}</div>
+                	    {% endfor %}
+                	{% endif %}
+            	{% endwith %}
+                <input type="text" name="username" placeholder="Enter your username" required>
+                <input type="password" name="password" placeholder="Enter your password" required>
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+            <a href="{{ url_for('register') }}">Pas de compte ? S'inscrire</a>
+        </div>
+        <div class="illustration">
+            <img src="{{ url_for('static', filename='images/login.jpg') }}" alt="Login Illustration">
+        </div>
+    </div>
+</body>
+</html>

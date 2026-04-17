@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <aside>
+        <div class="brand">
+            <span>// admin</span>
+            Panel
+        </div>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="active">
+                <span class="ico">▪</span> Dashboard
+            </a>
+            <a href="{{ url_for('users') }}">
+                <span class="ico">◈</span> Utilisateurs
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="uname">{{ current_user.username }}</div>
+            <a href="{{ url_for('login') }}" class="logout">→ Déconnexion</a>
+        </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main>
+        <header class="page-header">
+            <h1>Dashboard</h1>
+            <span class="ts" id="ts"></span>
+        </header>
+
+        <div class="cards">
+            <div class="card">
+                <div class="label">Utilisateur actif</div>
+                <div class="value">{{ current_user.username }}</div>
+                <div class="sub">Session en cours</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Tentatives échouées</div>
+                <div class="value">{{ current_user.failed_logins }}</div>
+                <div class="sub">Depuis la dernière connexion</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Statut du compte</div>
+                <div class="value" style="font-size: 1.1rem; margin-top: 0.4rem">
+                    {% if current_user.locked_until %}
+                    <span style="color: #888">VERROUILLÉ</span>
+                    {% else %} ACTIF {% endif %}
+                </div>
+                <div class="sub">Aucun verrouillage actif</div>
+            </div>
+        </div>
+
+        <div class="session-block">
+            <h2>// Infos session</h2>
+            <div class="row">
+                <span class="key">Identifiant</span>
+                <span class="val">#{{ current_user.id }}</span>
+            </div>
+            <div class="row">
+                <span class="key">Nom d'utilisateur</span>
+                <span class="val">{{ current_user.username }}</span>
+            </div>
+            <div class="row">
+                <span class="key">Compte créé le</span>
+                <span class="val">{{ current_user.created_at.strftime('%d/%m/%Y') }}</span>
+            </div>
+            <div class="row">
+                <span class="key">État</span>
+                <span class="val">
+                    <span class="badge ok">Authentifié</span>
+                </span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Horodatage dynamique
+        const ts = document.getElementById("ts");
+        const fmt = () =>
+            new Date().toLocaleString("fr-FR", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+            });
+        ts.textContent = fmt();
+        setInterval(() => (ts.textContent = fmt()), 60000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="signup-form">
+            <h1 id="signup-msg">Sign Up into your account</h1>
+            <form action="{{ url_for('register') }}" method="POST" class="inputs">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+               	 {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                 {% endif %}
+            	{% endwith %}	
+                <input type="text" name="username" placeholder="Enter your username" required>
+                <input type="password" name="password" placeholder="Enter your password" required>
+                <button type="submit" class="btn-signup">Sign Up</button>
+            </form>
+            <a href="{{ url_for('login') }}">Déjà un compte ? Se connecter</a>
+        </div>
+        <div class="illustration">
+            <img src="{{ url_for('static', filename='images/signup.jpg') }}" alt="" srcset="">
+        </div>
+    </div>
+</body>
+</html>
