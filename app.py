@@ -3,7 +3,7 @@ from flask import Flask, request, redirect, url_for, render_template, session, f
 from flask_limiter.util import get_remote_address
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from flask_limiter import Limiter
-from flask_wtf.csrf import CSRFProtect
+#from flask_wtf.csrf import CSRFProtect
 from models import db, User
 from datetime import datetime, timedelta
 
@@ -26,7 +26,7 @@ app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(minutes=30) # Timeout sessi
 
 # ── INITIALISATION DES EXTENSIONS ───────────────────────────────
 db.init_app(app)
-csrf= CSRFProtect(app)
+#csrf= CSRFProtect(app)
 
 # Protection CSRF sur tous les formulaires POST
 login_manager = LoginManager(app)
@@ -78,6 +78,7 @@ def register():
 @app.route('/login', methods=['GET', 'POST'])
 @limiter.limit('5 per minute') # Limite de debit : blocage apres 5 tentatives/minute
 def login():
+    print(f"Login request from IP: {request.remote_addr}")
     if request.method == 'POST':
         username = request.form['username'].strip()
         password = request.form['password']
